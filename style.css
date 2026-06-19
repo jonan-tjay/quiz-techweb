@@ -1,0 +1,221 @@
+/* Core Custom Properties & Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.app-wrapper {
+    width: 100%;
+    max-width: 450px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.quiz-header {
+    text-align: center;
+    color: white;
+}
+
+.quiz-header h1 { font-size: 2rem; font-weight: 700; }
+.quiz-header p { font-size: 0.9rem; opacity: 0.7; }
+
+/* Hide all state trackers out of sight */
+.page-driver, .flip-checkbox {
+    display: none;
+}
+
+/* ===================================
+   3D COMPONENT FRAMEWORKS
+   =================================== */
+
+.quiz-container {
+    width: 100%;
+    height: 400px;
+    perspective: 1200px;
+    display: none; /* Hide all question containers by default */
+}
+
+.card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+
+.front { background: #ffffff; color: #2d3748; }
+.back { transform: rotateY(180deg); color: white; text-align: center; }
+
+/* ===================================
+   STATE CONDITIONALS (THE CODE LOGIC)
+   =================================== */
+
+/* Display ONLY the container matching the active checked radio indicator */
+#p1:checked ~ .q1-zone { display: block; }
+#p2:checked ~ .q2-zone { display: block; }
+#p3:checked ~ .q3-zone { display: block; }
+#p4:checked ~ .q4-zone { display: block; }
+#p5:checked ~ .q5-zone { display: block; }
+#p6:checked ~ .q6-zone { display: block; }
+#p-score:checked ~ .scoreboard-zone { display: block; }
+
+/* If a question's specific flip trigger checkbox is active, rotate that card */
+#flip-1:checked ~ .card, #flip-2:checked ~ .card, 
+#flip-3:checked ~ .card, #flip-4:checked ~ .card, 
+#flip-5:checked ~ .card, #flip-6:checked ~ .card {
+    transform: rotateY(180deg);
+}
+
+/* ===================================
+   DYNAMIC ANSWER GRADING GRAPHICS
+   =================================== */
+
+/* Hide default text lines inside back faces */
+.correct-text, .wrong-text { display: none; }
+
+/* Grade Question 1 */
+body:has([name="q1"].c-ans:checked) .q1-zone .back { background: #2ecc71; }
+body:has([name="q1"].c-ans:checked) .q1-zone .correct-text { display: block; }
+body:has([name="q1"].w-ans:checked) .q1-zone .back { background: #e74c3c; }
+body:has([name="q1"].w-ans:checked) .q1-zone .wrong-text { display: block; }
+
+/* Grade Question 2 */
+body:has([name="q2"].c-ans:checked) .q2-zone .back { background: #2ecc71; }
+body:has([name="q2"].c-ans:checked) .q2-zone .correct-text { display: block; }
+body:has([name="q2"].w-ans:checked) .q2-zone .back { background: #e74c3c; }
+body:has([name="q2"].w-ans:checked) .q2-zone .wrong-text { display: block; }
+
+/* Grade Question 3 */
+body:has([name="q3"].c-ans:checked) .q3-zone .back { background: #2ecc71; }
+body:has([name="q3"].c-ans:checked) .q3-zone .correct-text { display: block; }
+body:has([name="q3"].w-ans:checked) .q3-zone .back { background: #e74c3c; }
+body:has([name="q3"].w-ans:checked) .q3-zone .wrong-text { display: block; }
+
+/* Grade Question 4 */
+body:has([name="q4"].c-ans:checked) .q4-zone .back { background: #2ecc71; }
+body:has([name="q4"].c-ans:checked) .q4-zone .correct-text { display: block; }
+body:has([name="q4"].w-ans:checked) .q4-zone .back { background: #e74c3c; }
+body:has([name="q4"].w-ans:checked) .q4-zone .wrong-text { display: block; }
+
+/* Grade Question 5 */
+body:has([name="q5"].c-ans:checked) .q5-zone .back { background: #2ecc71; }
+body:has([name="q5"].c-ans:checked) .q5-zone .correct-text { display: block; }
+body:has([name="q5"].w-ans:checked) .q5-zone .back { background: #e74c3c; }
+body:has([name="q5"].w-ans:checked) .q5-zone .wrong-text { display: block; }
+
+/* Grade Question 6 */
+body:has([name="q6"].c-ans:checked) .q6-zone .back { background: #2ecc71; }
+body:has([name="q6"].c-ans:checked) .q6-zone .correct-text { display: block; }
+body:has([name="q6"].w-ans:checked) .q6-zone .back { background: #e74c3c; }
+body:has([name="q6"].w-ans:checked) .q6-zone .wrong-text { display: block; }
+
+/* Default unselected state formatting */
+body:not(:has([name="q1"]:checked)) .q1-zone .back,
+body:not(:has([name="q2"]:checked)) .q2-zone .back,
+body:not(:has([name="q3"]:checked)) .q3-zone .back,
+body:not(:has([name="q4"]:checked)) .q4-zone .back,
+body:not(:has([name="q5"]:checked)) .q5-zone .back,
+body:not(:has([name="q6"]:checked)) .q6-zone .back { 
+    background: #34495e; 
+}
+body:not(:has([name="q1"]:checked)) .q1-zone .wrong-text,
+body:not(:has([name="q2"]:checked)) .q2-zone .wrong-text,
+body:not(:has([name="q3"]:checked)) .q3-zone .wrong-text,
+body:not(:has([name="q4"]:checked)) .q4-zone .wrong-text,
+body:not(:has([name="q5"]:checked)) .q5-zone .wrong-text,
+body:not(:has([name="q6"]:checked)) .q6-zone .wrong-text { 
+    display: block; 
+}
+
+/* ===================================
+   INTERNALS & INNER BUTTON STYLING
+   =================================== */
+
+.card-badge {
+    background: #edf2f7;
+    color: #718096;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.front h2 {
+    font-size: 1.15rem;
+    text-align: center;
+    line-height: 1.5;
+    margin: 10px 0;
+}
+
+.options-grid { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+
+.option-label {
+    width: 100%;
+    padding: 10px 15px;
+    background: #f7fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #4a5568;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+}
+
+.option-label:hover { background: #edf2f7; border-color: #cbd5e0; }
+.option-label input[type="radio"]:checked + span { color: #3182ce; font-weight: 700; }
+
+.action-btn {
+    display: block;
+    padding: 12px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    width: 100%;
+    transition: transform 0.2s;
+}
+
+.flip-btn { background: #3182ce; color: white; }
+.next-btn { background: white; color: #2d3748; margin-top: 15px; }
+.action-btn:hover { transform: scale(1.02); }
+
+/* Scoreboard Panel UI */
+.terminal-card .card-face {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    justify-content: center;
+    gap: 15px;
+}
+.trophy { font-size: 4rem; }
+.reload-btn { background: #00f2fe; color: #2d3748; text-decoration: none; max-width: 200px; }

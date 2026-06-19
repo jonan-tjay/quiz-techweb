@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Quiz web app</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="app-wrapper">
+        <header class="quiz-header">
+            <h1>Web Mastery Challenge</h1>
+            <p>6 Questions • 100% Pure CSS questions</p>
+        </header>
+
+        <input type="radio" name="page" id="p1" checked class="page-driver">
+        <input type="radio" name="page" id="p2" class="page-driver">
+        <input type="radio" name="page" id="p3" class="page-driver">
+        <input type="radio" name="page" id="p4" class="page-driver">
+        <input type="radio" name="page" id="p5" class="page-driver">
+        <input type="radio" name="page" id="p6" class="page-driver">
+        <input type="radio" name="page" id="p-score" class="page-driver">
+
+        <div class="quiz-container q1-zone">
+            <input type="checkbox" id="flip-1" class="flip-checkbox">
+            <div class="card">
+                <div class="card-face front">
+                    <span class="card-badge">Question 1 of 6</span>
+                    <h2>Which tag is used for the absolute highest priority heading?</h2>
+                    <div class="options-grid">
+                        <label class="option-label"><input type="radio" name="q1" class="w-ans"><span>&lt;heading&gt;</span></label>
+                        <label class="option-label"><input type="radio" name="q1" class="c-ans"><span>&lt;h1&gt;</span></label>
+                        <label class="option-label"><input type="radio" name="q1" class="w-ans"><span>&lt;head&gt;</span></label>
+                    </div>
+                    <label for="flip-1" class="action-btn flip-btn">Submit Answer</label>
+                </div>
+                <div class="card-face back">
+                    <div class="feedback"><h2>Result</h2><p class="correct-text">🎉 Excellent! &lt;h1&gt; is the top dog.</p><p class="wrong-text">❌ Incorrect. It is &lt;h1&gt;.</p></div>
+                    <label for="p2" class="action-btn next-btn">Next Question →</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="quiz-container q2-zone">
+            <input type="checkbox" id="flip-2" class="flip-checkbox">
+            <div class="card">
+                <div class="card-face front">
+                    <span class="card-badge">Question 2 of 6</span>
+                    <h2>What does CSS stand for?</h2>
+                    <div class="options-grid">
+                        <label class="option-label"><input type="radio" name="q2" class="c-ans"><span>Cascading Style Sheets</span></label>
+                        <label class="option-label"><input type="radio" name="q2" class="w-ans"><span>Computer Style Sheets</span></label>
+                        <label class="option-label"><input type="radio" name="q2" class="w-ans"><span>Creative Styling Syntax</span></label>
+                    </div>
+                    <label for="flip-2" class="action-btn flip-btn">Submit Answer</label>
+                </div>
+                <div class="card-face back">
+                    <div class="feedback"><h2>Result</h2><p class="correct-text">🎉 Spot on! Cascading Style Sheets.</p><p class="wrong-text">❌ Wrong. It's Cascading Style Sheets.</p></div>
+                    <label for="p3" class="action-btn next-btn">Next Question →</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="quiz-container q3-zone">
+            <input type="checkbox" id="flip-3" class="flip-checkbox">
+            <div class="card">
+                <div class="card-face front">
+                    <span class="card-badge">Question 3 of 6</span>
+                    <h2>Which CSS property makes text bold?</h2>
+                    <div class="options-grid">
+                        <label class="option-label"><input type="radio" name="q3" class="w-ans"><span>font-style</span></label>
+                        <label class="option-label"><input type="radio" name="q3" class="w-ans"><span>text-transform</span></label>
+                        <label class="option-label"><input type="radio" name="q3" class="c-ans"><span>font-weight</span></label>
+                    </div>
+                    <label for="flip-3" class="action-btn flip-btn">Submit Answer</label>
+                </div>
+                <div class="card-face back">
+                    <div class="feedback"><h2>Result</h2><p class="correct-text">🎉 Correct! font-weight handles boldness.</p><p class="wrong-text">❌ No, font-weight changes thickness.</p></div>
+                    <label for="p4" class="action-btn next-btn">Next Question →</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="quiz-container q4-zone">
+            <input type="checkbox" id="flip-4" class="flip-checkbox">
+            <div class="card">
+                <div class="card-face front">
+                    <span class="card-badge">Question 4 of 6</span>
+                    <h2>Which HTML tag is used to link a JavaScript file?</h2>
+                    <div class="options-grid">
+                        <label class="option-label"><input type="radio" name="q4" class="c-ans"><span>&lt;script&gt;</span></label>
+                        <label class="option-label"><input type="radio" name="q4" class="w-ans"><span>&lt;js&gt;</span></label>
+                        <label class="option-label"><input type="radio" name="q4" class="w-ans"><span>&lt;link&gt;</span></label>
+                    </div>
+                    <label for="flip-4" class="action-btn flip-btn">Submit Answer</label>
+                </div>
+                <div class="card-face back">
+                    <div class="feedback"><h2>Result</h2><p class="correct-text">🎉 Correct! You use the script tag.</p><p class="wrong-text">❌ Incorrect. &lt;script&gt; is the right one.</p></div>
+                    <label for="p5" class="action-btn next-btn">Next Question →</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="quiz-container q5-zone">
+            <input type="checkbox" id="flip-5" class="flip-checkbox">
+            <div class="card">
+                <div class="card-face front">
+                    <span class="card-badge">Question 5 of 6</span>
+                    <h2>What is the default layout display behavior of a &lt;div&gt;?</h2>
+                    <div class="options-grid">
+                        <label class="option-label"><input type="radio" name="q5" class="w-ans"><span>inline</span></label>
+                        <label class="option-label"><input type="radio" name="q5" class="c-ans"><span>block</span></label>
+                        <label class="option-label"><input type="radio" name="q5" class="w-ans"><span>inline-block</span></label>
+                    </div>
+                    <label for="flip-5" class="action-btn flip-btn">Submit Answer</label>
+                </div>
+                <div class="card-face back">
+                    <div class="feedback"><h2>Result</h2><p class="correct-text">🎉 Got it! divs are block elements.</p><p class="wrong-text">❌ Divs are 'block' level by default.</p></div>
+                    <label for="p6" class="action-btn next-btn">Next Question →</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="quiz-container q6-zone">
+            <input type="checkbox" id="flip-6" class="flip-checkbox">
+            <div class="card">
+                <div class="card-face front">
+                    <span class="card-badge">Question 6 of 6</span>
+                    <h2>Which environment rule allows realistic CSS 3D depth?</h2>
+                    <div class="options-grid">
+                        <label class="option-label"><input type="radio" name="q6" class="c-ans"><span>perspective</span></label>
+                        <label class="option-label"><input type="radio" name="q6" class="w-ans"><span>transform-style</span></label>
+                        <label class="option-label"><input type="radio" name="q6" class="w-ans"><span>backface-visibility</span></label>
+                    </div>
+                    <label for="flip-6" class="action-btn flip-btn">Submit Answer</label>
+                </div>
+                <div class="card-face back">
+                    <div class="feedback"><h2>Result</h2><p class="correct-text">🎉 Correct! Perspective establishes the 3D grid.</p><p class="wrong-text">❌ Perspective determines visual depth.</p></div>
+                    <label for="p-score" class="action-btn next-btn">Finish Quiz 🏆</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="quiz-container scoreboard-zone">
+            <div class="card terminal-card">
+                <div class="card-face front score-view">
+                    <div class="trophy">🏆</div>
+                    <h2>Challenge Complete!</h2>
+                    <p>You navigated all 6 stages successfully using zero JavaScript.</p>
+                    <a href="index.html" class="action-btn reload-btn">Play Again</a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>
